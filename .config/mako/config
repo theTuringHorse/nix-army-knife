@@ -1,0 +1,36 @@
+# Gruvbox dark — matches waybar / nvim statusline
+font=JetBrainsMono Nerd Font 12
+background-color=#1d2021
+text-color=#ebdbb2
+border-color=#504945
+progress-color=over #3c3836
+
+anchor=top-right
+outer-margin=12
+margin=8
+width=420
+height=200
+padding=18,20
+border-size=2
+border-radius=10
+icon-location=left
+max-icon-size=56
+icons=1
+markup=1
+format=<b>%s</b>\n%b
+default-timeout=8000
+
+[urgency=low]
+border-color=#3c3836
+text-color=#928374
+
+[urgency=critical]
+border-color=#fb4934
+default-timeout=0
+
+# Battery alerts (sent by ~/.config/hypr/battery-alert.sh)
+[app-name=battery]
+border-color=#fabd2f
+
+[app-name=battery urgency=critical]
+border-color=#fb4934

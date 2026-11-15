@@ -1,0 +1,4 @@
+mpv
+mpd
+ncmpcpp
+calibre
