@@ -1,0 +1,3 @@
+
+# re-include ~/.local tree (global ignore **/*.local would hide it)
+!/.local/

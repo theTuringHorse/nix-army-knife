@@ -1,0 +1,34 @@
+#!/bin/sh
+# notify — push a phone notification via ntfy.
+# Usage: notify [-t title] [-p priority] [-g tags] [-c click-url] [-s topic] message...
+#   -p  min|low|default|high|urgent  (or 1-5)
+#   -g  comma-separated tags/emoji shortcodes, e.g. white_check_mark,warning
+#   -s  topic (default: cc)
+#   Message may also come from stdin. Extra curl args after `--`.
+# Env: NTFY_HOST (required), NTFY_TOKEN (optional), NTFY_TOPIC (default topic).
+
+title="Claude Code" topic="${NTFY_TOPIC:-cc}" prio="" tags="" click=""
+while getopts "t:p:g:c:s:h" o; do
+  case $o in
+    t) title=$OPTARG ;; p) prio=$OPTARG ;; g) tags=$OPTARG ;;
+    c) click=$OPTARG ;; s) topic=$OPTARG ;;
+    h) sed -n "2,8s/^# \{0,1\}//p" "$0"; exit 0 ;;
+    *) exit 1 ;;
+  esac
+done
+shift $((OPTIND - 1))
+
+msg=""
+while [ $# -gt 0 ] && [ "$1" != "--" ]; do msg="${msg:+$msg }$1"; shift; done
+[ "$1" = "--" ] && shift
+[ -z "$msg" ] && [ ! -t 0 ] && msg=$(cat)
+[ -z "$msg" ] && { echo "notify: no message" >&2; exit 1; }
+[ -z "$NTFY_HOST" ] && { echo "notify: NTFY_HOST not set" >&2; exit 1; }
+
+set -- -fsS -o /dev/null -H "Title: $title" "$@"
+[ -n "$NTFY_TOKEN" ] && set -- "$@" -H "Authorization: Bearer $NTFY_TOKEN"
+[ -n "$prio" ]  && set -- "$@" -H "Priority: $prio"
+[ -n "$tags" ]  && set -- "$@" -H "Tags: $tags"
+[ -n "$click" ] && set -- "$@" -H "Click: $click"
+
+exec curl "$@" --data-binary "$msg" "https://$NTFY_HOST/$topic"

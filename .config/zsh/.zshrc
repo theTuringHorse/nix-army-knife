@@ -39,6 +39,7 @@ autoload -U colors && colors
 # Completion system
 autoload -Uz compinit
 _comp_dump="$XDG_CACHE_HOME/zsh/zcompdump"
+[[ -d ${_comp_dump:h} ]] || mkdir -p "${_comp_dump:h}"
 # Full compinit (with security audit) only if the dump is missing or >24h old.
 # Note: glob qualifiers don't work inside [[ ]], so expand into an array.
 () {

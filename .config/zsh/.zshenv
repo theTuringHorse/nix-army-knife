@@ -36,3 +36,6 @@ export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
 export LESSHISTFILE="$XDG_STATE_HOME/less/history"
 export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME/claude"
 export DBX_CONTAINER_MANAGER=podman
+
+# Machine-local secrets/env (git-ignored via **/*.local). Loaded for every zsh, incl. non-interactive.
+[ -r "$ZDOTDIR/.zshenv.local" ] && . "$ZDOTDIR/.zshenv.local"
