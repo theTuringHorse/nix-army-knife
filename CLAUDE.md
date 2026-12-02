@@ -15,7 +15,7 @@ stow -v --target=$HOME .
 
 Stow creates symlinks: files in `dots/.config/` map to `~/.config/`. The `.stow-local-ignore` file prevents symlinking VCS and README files.
 
-Local overrides (not tracked) follow the pattern `*.local.*` or `*.local` — e.g., `rc.local.sh` for shell, `tmux.conf.local` for tmux.
+Local overrides follow the pattern `*.local.*` or `*.local` (e.g., `rc.local.sh`) and are ignored by the global gitignore. Exception: `*.local` files in `.config/tmux/` are tracked via a negation in `.config/tmux/.gitignore` (`tmux.conf.local` holds the tmux customizations).
 
 ## Architecture
 
@@ -56,4 +56,4 @@ Plugin-manager-free. Entry point is `init.lua` which sets `<Space>` as leader an
 
 ### Global gitignore (`git/ignore`)
 
-Ignores `.envrc`, `.local*`, `.local.*`, and `.claude/settings.local.json` across all repos.
+Ignores `**/.envrc`, `**/*.ignore`, `**/*.ignore.*`, `**/*.local`, and `**/*.local.*` across all repos.

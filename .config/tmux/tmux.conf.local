@@ -163,9 +163,9 @@ tmux_conf_theme_message_command_bg="$tmux_conf_theme_colour_1"
 tmux_conf_theme_message_command_attr="bold"
 
 # window modes style
-tmux_conf_theme_mode_fg="$tmux_conf_theme_colour_1"
-tmux_conf_theme_mode_bg="$tmux_conf_theme_colour_5"
-tmux_conf_theme_mode_attr="bold"
+tmux_conf_theme_mode_fg="$tmux_conf_theme_colour_7"
+tmux_conf_theme_mode_bg="#3a4b5c"     # muted steel blue
+tmux_conf_theme_mode_attr="none"
 
 # status line style
 tmux_conf_theme_status_fg="$tmux_conf_theme_colour_3"
@@ -465,6 +465,18 @@ tmux_conf_uninstall_plugins_on_reload=false
 #set -g @plugin 'tmux-plugins/tmux-resurrect'
 #set -g @plugin 'tmux-plugins/tmux-continuum'
 #set -g @continuum-restore 'on'
+
+
+# -- scrolling -----------------------------------------------------------------
+
+# smoother wheel scrolling: 2 lines per tick instead of the default 5
+bind -T copy-mode-vi WheelUpPane   select-pane \; send-keys -X -N 2 scroll-up
+bind -T copy-mode-vi WheelDownPane select-pane \; send-keys -X -N 2 scroll-down
+bind -T copy-mode    WheelUpPane   select-pane \; send-keys -X -N 2 scroll-up
+bind -T copy-mode    WheelDownPane select-pane \; send-keys -X -N 2 scroll-down
+
+# bigger scrollback (oh-my-tmux default is 5000)
+set -g history-limit 50000
 
 
 # -- custom variables ----------------------------------------------------------

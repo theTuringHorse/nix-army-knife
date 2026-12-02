@@ -1,0 +1,2 @@
+# Track local overrides here despite the global **/*.local ignore
+!*.local
