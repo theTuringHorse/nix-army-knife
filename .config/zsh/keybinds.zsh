@@ -21,6 +21,7 @@ bindkey '^[[B' down-line-or-beginning-search
 bindkey '^P' up-line-or-beginning-search
 bindkey '^N' down-line-or-beginning-search
 
-bindkey -s '^h' '^upin\n'
+bindkey -s '^[p' '^upin\n'       # Alt+P → pin
+bindkey '^H' backward-kill-word   # Ctrl+Backspace (sends ^H) → delete word
 bindkey -s '^o' '^uyz\n'
 bindkey -s '^g' '^uzi\n'

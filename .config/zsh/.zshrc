@@ -28,28 +28,36 @@ setopt always_to_end          # Move cursor to end after completing mid-word
 # setopt prompt_subst         # Enable prompt substitution
 
 set -o emacs
-stty stop undef		# Disable ctrl-s to freeze terminal.
+unsetopt flow_control  # Disable ctrl-s/ctrl-q freezing the terminal (no stty fork)
 setopt correct
 # unsetopt PROMPT_SP 2>/dev/null
 # Better word boundaries: treat / . - _ as word separators for Ctrl+W, Alt+B, etc.
-WORDCHARS='${WORDCHARS:s#/#}'
-# WORDCHARS='${WORDCHARS:s#.#}'
+WORDCHARS=${WORDCHARS//[\/.\-_]}
 
 autoload -U colors && colors
 
 # Completion system
 autoload -Uz compinit
 _comp_dump="$XDG_CACHE_HOME/zsh/zcompdump"
-# Regenerate compdump only once a day for fast startup
-if [[ -n "$_comp_dump"(#qN.mh+24) ]]; then
-  compinit -d "$_comp_dump"
-else
-  compinit -C -d "$_comp_dump"
+# Full compinit (with security audit) only if the dump is missing or >24h old.
+# Note: glob qualifiers don't work inside [[ ]], so expand into an array.
+() {
+  setopt local_options extended_glob
+  local -a stale=( $_comp_dump(N.mh+24) )
+  if [[ ! -s $_comp_dump || -n $stale ]]; then
+    compinit -d "$_comp_dump"
+    touch "$_comp_dump"  # compinit only rewrites the dump when completions change
+  else
+    compinit -C -d "$_comp_dump"
+  fi
+}
+# Byte-compile the dump in the background so the next shell loads it faster
+if [[ ! -s $_comp_dump.zwc || $_comp_dump -nt $_comp_dump.zwc ]]; then
+  { zcompile -U "$_comp_dump" } &!
 fi
 unset _comp_dump
 
 zmodload zsh/complist
-zmodload zsh/computil
 
 # Complete dotfiles without explicitly typing the dot
 _comp_options+=(globdots)
@@ -87,7 +95,6 @@ zstyle ':completion:*:*:kill:*' menu yes select
 zstyle ':completion:*:kill:*' force-list always
 
 # SSH/SCP/rsync completions from known_hosts and config
-zstyle ':completion:*:ssh:*' hosts off
 zstyle ':completion:*:(scp|rsync):*' tag-order 'hosts:-host:host hosts:-domain:domain hosts:-ipaddr:ip\ address *'
 
 for i in $SHELLDOTDIR/auto/*sh; do
@@ -96,4 +103,4 @@ done
 
 source $ZDOTDIR/keybinds.zsh
 source $ZDOTDIR/utils/pin.zsh
-#source $ZDOTDIR/plugins.zsh  # keep last: syntax-highlighting wraps existing widgets
+source $ZDOTDIR/plugins.zsh  # keep last: syntax-highlighting wraps existing widgets

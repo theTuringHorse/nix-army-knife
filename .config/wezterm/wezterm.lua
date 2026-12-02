@@ -6,7 +6,11 @@ if wezterm.config_builder then
 end
 
 config.check_for_updates = false
--- config.font = wezterm.font 'Caskaydia Cove Nerd Font'
+config.font = wezterm.font_with_fallback({
+	"JetBrainsMono Nerd Font",
+	"Symbols Nerd Font Mono",
+	"Noto Color Emoji",
+})
 -- config.color_scheme = 'Kanagawa (Gogh)'
 config.font_size = 20
 config.adjust_window_size_when_changing_font_size = false

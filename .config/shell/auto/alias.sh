@@ -21,7 +21,6 @@ alias \
   t=type \
   lsg="ls -al | grep -i" \
   \
-  gui="gitui" \
   g="git" \
   tf="terraform" \
   k="kubectl" \
