@@ -475,6 +475,16 @@ bind -T copy-mode-vi WheelDownPane select-pane \; send-keys -X -N 2 scroll-down
 bind -T copy-mode    WheelUpPane   select-pane \; send-keys -X -N 2 scroll-up
 bind -T copy-mode    WheelDownPane select-pane \; send-keys -X -N 2 scroll-down
 
+# toggle synchronize-panes (type into all panes of the window at once)
+bind S setw synchronize-panes \; display "synchronize-panes #{?synchronize-panes,on,off}"
+
+# toggle status bar visibility
+bind B set status
+
+# stock tmux window navigation (alongside C-h / C-l from the base config)
+bind n next-window
+bind p previous-window
+
 # bigger scrollback (oh-my-tmux default is 5000)
 set -g history-limit 50000
 

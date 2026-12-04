@@ -37,5 +37,8 @@ export LESSHISTFILE="$XDG_STATE_HOME/less/history"
 export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME/claude"
 export DBX_CONTAINER_MANAGER=podman
 
+# ssh-agent: use systemd's ssh-agent.socket unless SSH_AUTH_SOCK already points at a live socket
+[ -S "$SSH_AUTH_SOCK" ] || export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.socket"
+
 # Machine-local secrets/env (git-ignored via **/*.local). Loaded for every zsh, incl. non-interactive.
 [ -r "$ZDOTDIR/.zshenv.local" ] && . "$ZDOTDIR/.zshenv.local"
