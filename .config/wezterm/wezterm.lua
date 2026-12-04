@@ -24,6 +24,8 @@ config.tab_bar_at_bottom = true
 
 config.keys = {
 	{ key = "l", mods = "ALT", action = wezterm.action.ShowLauncher },
+	-- Shift+Enter -> ESC+CR (Alt+Enter), which survives ssh/tmux; Claude Code reads it as newline
+	{ key = "Enter", mods = "SHIFT", action = wezterm.action.SendString("\x1b\r") },
 }
 config.window_padding = {
 	left = 2,
