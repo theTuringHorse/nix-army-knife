@@ -1,5 +1,10 @@
 # zshrc file
 
+# SSH login -> tmux session "main". Opt out: NO_AUTO_TMUX=1
+if [[ -n $SSH_TTY && -z $TMUX && -z $NO_AUTO_TMUX && $TERM_PROGRAM != vscode ]] && (( $+commands[tmux] )); then
+  tmux new-session -A -s main && exit
+fi
+
 export MPV_OPTS="--really-quiet"
 
 PS1='%B%F{green}%n%F{blue}@%F{cyan}%M%F{blue}:%~ %(?.%F{green}.%F{red})%#%f%b '

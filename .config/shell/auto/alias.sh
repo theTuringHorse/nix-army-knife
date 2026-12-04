@@ -28,6 +28,7 @@ alias \
   qr="qrencode -t ANSIUTF8" \
   d="delta" \
   c="claude" \
+  lg="lazygit" \
   p="pin"
 
 alias alert='notify-send --urgency=normal -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
