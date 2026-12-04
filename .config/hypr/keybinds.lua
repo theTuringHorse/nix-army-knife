@@ -53,14 +53,17 @@ return function(programs)
         { name = "web",    key = "B", spawn = browser },
         { name = "claude", key = "C", spawn = terminal .. " start --cwd " .. os.getenv("HOME") .. "/workspace/claude -- claude" },
     }
+    local padSpawns = {}
     for _, pad in ipairs(scratchpads) do
         local workspace = "special:" .. pad.name
         hl.bind(mainMod .. " + " .. pad.key,             hl.dsp.workspace.toggle_special(pad.name))
         hl.bind(mainMod .. " + SHIFT + " .. pad.key,     hl.dsp.window.move({ workspace = workspace }))
-        if pad.spawn then
-            hl.workspace_rule({ workspace = workspace, on_created_empty = pad.spawn })
-        end
+        padSpawns[workspace] = pad.spawn
     end
+    hl.on("workspace.created", function(ws)
+        local spawn = padSpawns[ws.name] or padSpawns[ws.addressable_name]
+        if spawn and ws.is_empty then hl.exec_cmd(spawn) end
+    end)
 
     -- Scroll through existing workspaces with mainMod + scroll
     hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
