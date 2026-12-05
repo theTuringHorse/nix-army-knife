@@ -1,0 +1,14 @@
+engine = "parakeet"
+
+[parakeet]
+model = "parakeet-ultra-Q8_0.gguf"
+on_demand_loading = true
+
+[text]
+lard_disfluency = true
+language = "en-US"
+
+[audio]
+
+[audio.feedback]
+enabled = true
