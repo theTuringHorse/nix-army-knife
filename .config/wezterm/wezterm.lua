@@ -26,6 +26,8 @@ config.keys = {
 	{ key = "l", mods = "ALT", action = wezterm.action.ShowLauncher },
 	-- Shift+Enter -> ESC+CR (Alt+Enter), which survives ssh/tmux; Claude Code reads it as newline
 	{ key = "Enter", mods = "SHIFT", action = wezterm.action.SendString("\x1b\r") },
+	-- Ctrl+Enter -> ESC+LF; zsh binds it to accept-suggestion-and-run
+	{ key = "Enter", mods = "CTRL", action = wezterm.action.SendString("\x1b\n") },
 }
 config.window_padding = {
 	left = 2,

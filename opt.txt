@@ -2,3 +2,5 @@ mpv
 mpd
 ncmpcpp
 calibre
+cava
+rmpc

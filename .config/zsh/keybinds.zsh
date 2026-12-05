@@ -25,3 +25,8 @@ bindkey -s '^[p' '^upin\n'       # Alt+P → pin
 bindkey '^H' backward-kill-word   # Ctrl+Backspace (sends ^H) → delete word
 bindkey -s '^o' '^uyz\n'
 bindkey -s '^g' '^uzi\n'
+
+# Ctrl+Enter (wezterm sends ESC+LF) → accept autosuggestion and run
+_accept-suggestion-and-run() { zle autosuggest-accept 2>/dev/null; zle accept-line }
+zle -N _accept-suggestion-and-run
+bindkey '^[^J' _accept-suggestion-and-run
