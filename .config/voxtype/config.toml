@@ -12,3 +12,6 @@ language = "en-US"
 
 [audio.feedback]
 enabled = true
+
+[meeting]
+offer_enable = false
